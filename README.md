@@ -155,6 +155,16 @@ Diese Punkte werden **nicht selbst entschieden**:
 7. Spalten der BNetzA-XLSX-Datei: aus der Kopfzeile ableiten und abgleichen.
 8. SciGRID: Datenlizenz klaeren, bis dahin ausgeschlossen.
 
+## Offene Rechtsfragen (ungeklaert, nicht entschieden)
+
+Diese Punkte sind **ungeklaert** und werden hier nur markiert, nicht entschieden:
+
+- **Registrierungsfrist:** Quellen nennen unterschiedliche Startpunkte.
+- **Paragraf 13 Abs. 5 KRITISDachG:** Textfassungen widersprechen sich.
+- **BBK-Vorlage:** laut FAQ vom 3. Dezember 2026 nicht veroeffentlicht; seither
+  nicht neu geprueft. Bis dahin gilt die Standardvorlage.
+- **Nachweis-Entwurf:** juristisch nicht geprueft.
+
 ## Namensnennung (Abschnitt 13b.6)
 
 Sobald Daten aus den folgenden offenen Quellen tatsaechlich uebernommen werden,

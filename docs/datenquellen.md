@@ -41,7 +41,26 @@ Abrufdatum (je Quelle): _noch nachzutragen_.
 | **Bundesnetzagentur, Einzelstoerungsdaten (SAIDI Strom)** | Versorgungsunterbrechungen ueber drei Minuten in Nieder-/Mittelspannung, XLSX je Berichtsjahr (2013-2024), Stand 09.10.2025. 2024: 164.645 Meldungen von 830 Netzbetreibern. | **DL-DE-BY-2.0** (laut Impressum fuer XLSX-Dateien) | Kalibrierung von Haeufigkeit und Dauer (Nieder-/Mittelspannung). Spalten aus der XLSX-Kopfzeile uebernehmen. |
 | **VDE FNN** | Eigene Auswertung der Versorgungsqualitaet | Nicht geprueft | Vergleichswert. Definition weicht von der BNetzA ab, Quelle immer nennen. |
 | **US DOE, OE-417** | Stoerungsberichte, Anlage 1 nicht vertraulich, Archiv ab 2000 | US-Bundesquelle | Vergleich der Ereignistypen. Keine deutschen Netze. |
-| **EAGLE-I (ORNL, USA)** | County-Stromausfaelle, 15-Minuten-Raster, ab 2014 | **Nicht belegt** (Stand 2026-12-15: ORNL-DOI- und OSTI-Eintraege nennen kein Lizenzfeld; die Datensatz-/Globus-Seite mit dem Lizenzfeld war nicht erreichbar) | **Nicht verwenden**, bis die Lizenz auf der Datensatzseite oder im Globus-Eintrag des jeweiligen Jahres belegt ist. Ergebnis mit Datum hier nachtragen. |
+| **EAGLE-I (ORNL, USA)** | County-Stromausfaelle, 15-Minuten-Raster, ab 2014 | **Nicht belegt** (siehe Pruefprotokoll unten) | **Nicht verwenden.** **Wird ganz entfernt, falls keine Lizenz belegt werden kann.** |
+
+**EAGLE-I Lizenz-Pruefprotokoll (Stand 2026-12-15):**
+
+- OSTI 1975202 (EAGLE-I 2014-2022) und OSTI 1975203 (Information/Metadaten-DOI):
+  HTTP 200, **kein** Feld "Access & Use" / "Rights" / "License" / "Terms of use".
+- ORNL-DOI-Seiten `doi.ccs.ornl.gov/ui/doi/435` und `/436`: HTTP 200, aber
+  Wartungsseite ("Constellation ... unplanned downtime") - kein Lizenzfeld
+  lesbar. **Spaeter erneut pruefen.**
+- data.gov (`catalog.data.gov/dataset?q=EAGLE-I`): kein EAGLE-I-Treffer; das
+  gemeldete **CC BY 4.0** fuer die **korrelierte** Version (aggregiert mit
+  DOE-417 + Bevoelkerung) ist damit **unbestaetigt**. Selbst wenn bestaetigt,
+  gilt es fuer den korrelierten Datensatz, nicht zwingend fuer die Rohdaten.
+- Metadaten-DOI 10.13139/ORNLNCCS/1975203 bzw. Globus-Download: Lizenzfeld noch
+  nicht eingesehen.
+
+Fazit: Fuer die **Rohdaten** ist keine Lizenz belegt. Ergebnis mit Datum hier
+nachtragen, sobald eine Quelle (ORNL-DOI-Seite nach Wartung, Globus oder die
+bestaetigte data.gov-Version) eine Lizenz zeigt. Bleibt der Nachweis aus, wird
+der EAGLE-I-Eintrag entfernt.
 
 Referenzwert: Die BNetzA meldet fuer 2024 eine Unterbrechungsdauer unter dem
 zehnjaehrigen Mittel von 12,7 Minuten je Letztverbraucher. Ein exakter Jahreswert
@@ -82,10 +101,18 @@ Datenlizenz Deutschland - Namensnennung - 2.0, "Quelle: Bundesnetzagentur"
 ## 13b.4 Multi-Domain-Datensatz
 
 - Titel: *Community-Focused Resilience: A Multi-Domain Infrastructure Network
-  Dataset* (DOI 10.21227/2m92-9f70, Autorin Okeukwu-Ogbonnaya, IEEE DataPort).
-- Lizenz: **CC BY 4.0** (laut Lizenzfeld auf der Seite).
-- Status: Verwendbar mit Namensnennung. Lizenz vor Uebernahme auf der Seite
-  bestaetigen.
+  Dataset* (DOI 10.21227/2m92-9f70, Autoren Okeukwu-Ogbonnaya, Enderami, Sutley,
+  Amariucai, IEEE DataPort).
+- Lizenz: **CC BY 4.0** — auf der Datensatzseite selbst geprueft am **2026-12-15**;
+  das Lizenzfeld zeigt "Creative Commons Attribution" mit Link auf
+  creativecommons.org/licenses/by/4.0/. Die DOI auf der Seite ist 10.21227/2m92-9f70.
+- **Warnung:** Der DOI-Resolver `dx.doi.org/10.21227/2m92-9f70` leitete am
+  2026-12-15 auf einen **anderen** Datensatz um (Slug
+  "hetero-functional-graph-interconnected-systems-within-3-communities"). Vor
+  einer Zitierung die DOI-Aufloesung pruefen; die Lizenz wurde ueber die
+  direkte Seite (nicht ueber den Resolver) bestaetigt.
+- Status: Verwendbar mit Namensnennung (README). Dateien liegen hinter
+  IEEE-DataPort-Login; auf Dateiebene nicht geprueft.
 
 ## 13b.5 Was synthetisch bleibt
 
@@ -109,5 +136,10 @@ In keiner oeffentlichen Quelle belegt, daher `"synthetic": true`:
    uebernommen.
 5. Die Namensnennung fuer SimBench, open-MaStR, die Bundesnetzagentur und den
    Multi-Domain-Datensatz steht im README.
+
+## 13b.7 Nicht uebernehmbare Kataloge
+
+- **O-Kat-Katalog: nicht uebernehmbar.** Keine Lizenz, nur Copyright-Vermerk.
+  Es werden **keine IDs und keine Texte** daraus in das Repository uebernommen.
 
 Siehe auch `docs/ebene2_topologie.md`.

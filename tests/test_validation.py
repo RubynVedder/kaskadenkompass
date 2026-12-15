@@ -141,6 +141,16 @@ class TestStructuralValidation(unittest.TestCase):
             parse_model(data)
         self.assertTrue(any("gibtsnicht" in e for e in ctx.exception.errors))
 
+    def test_min_physical_ratio_out_of_range(self):
+        # Abschnitt 4: min_physical_ratio liegt zwischen 0 und 1 (einschliesslich).
+        # 1.5 bei einem Puffer ist ein Fehler.
+        data = model_dict(factors=[{"id": "f", "kind": "buffer", "initial": 10.0,
+                                    "burn_rate": 1.0, "min_physical_ratio": 1.5}])
+        with self.assertRaises(ValidationError) as ctx:
+            parse_model(data)
+        self.assertTrue(any("min_physical_ratio" in e
+                            for e in ctx.exception.errors))
+
     def test_min_physical_ratio_on_thermal_is_error(self):
         # Abschnitt 3/5.4: min_physical_ratio ist bei thermischen Faktoren Fehler.
         data = model_dict(factors=[{"id": "t", "kind": "thermal",
