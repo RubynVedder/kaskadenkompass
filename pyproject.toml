@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kaskadenkompass"
+version = "0.2.0"
+description = "Lokale Kaskaden- und Resilienz-Modellrechnung (Modellrechnung, keine Risikoanalyse)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "Rubyn Vedder"}]
+keywords = ["kritis", "resilienz", "modellrechnung", "kaskade"]
+# Keine Laufzeit-Abhaengigkeiten: nur Standardbibliothek (Abschnitt 10 + 13).
+dependencies = []
+
+[project.scripts]
+kaskadenkompass = "kaskadenkompass.__main__:main"
+
+[tool.setuptools]
+packages = ["kaskadenkompass"]
+
+[tool.setuptools.package-data]
+kaskadenkompass = ["templates/*.json"]

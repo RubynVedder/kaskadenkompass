@@ -1,0 +1,32 @@
+Modellrechnung, keine Risikoanalyse
+SYNTHETISCHE DATEN
+
+Standort: Synthetischer Beispielstandort
+Zeiteinheit: minutes   Horizont: 0 .. 360.00
+
+Legende: #=intakt ==beeintraechtigt -=ausgefallen x=gekippt !=Warnung
+
+Faktoren:
+usv              ====================xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+raum_temp        ============xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+wasser           =========xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+Dienste (nach Kritikalitaet):
+kasse            #####################---------------------------------------
+klima            ############------------------------------------------------
+sprinkler        #########---------------------------------------------------
+vpn              ####################----------------------------------------
+
+Prozesse (nach Kritikalitaet):
+verkauf          #####################xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  ! blockiert ab 125.00
+brandschutz      #########xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  ! blockiert ab 50.00
+kuehlung         ############xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  ! blockiert ab 70.00
+
+Lueckenbericht:
+  ! [ungedeckt] Prozess 'brandschutz' ist bei 50.00 blockiert, aber keine Massnahme wirkt rechtzeitig.
+  ! [verspaetet] Massnahme 'm_klima' wirkt bei 150.00, aber ein betroffener Prozess ist bereits bei 70.00 blockiert.
+  ! [fehlt] Massnahme 'm_unvollstaendig' ohne risk_analysis_ref.
+  ! [Hinweis] Dienst 'sprinkler' haengt von Faktor(en) wasser ohne Massnahme ab.
+  ! [Hinweis] Szenario 'sz_wasser' hat keine zugeordnete Massnahme.
+
+Modellrechnung auf Basis der übergebenen Parameter. Ergebnisse ersetzen keine Risikoanalyse nach § 12 KRITISDachG und keine fachliche Prüfung durch den Betreiber.

@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "meta": {
+    "name": "Synthetischer Beispielstandort",
+    "synthetic": true,
+    "unit_time": "minutes",
+    "note": "Vollstaendig synthetische Werte zu Demonstrationszwecken. Keine echten Betreiberdaten, auch nicht indirekt abgeleitet (Abschnitt 13a).",
+    "sources": ["Synthetisch (keine externe Quelle); Richtwerte nur zur Plausibilitaet, siehe docs/datenquellen.md"]
+  },
+  "factors": [
+    {"id": "usv", "kind": "buffer", "initial": 120.0, "burn_rate": 1.0, "min_physical_ratio": 0.0},
+    {"id": "raum_temp", "kind": "thermal", "max_rise": 35.0, "rise_rate": 0.5},
+    {"id": "wasser", "kind": "buffer", "initial": 50.0, "burn_rate": 1.0, "min_physical_ratio": 0.0}
+  ],
+  "outages": [
+    {"id": "netz_1", "factor": "usv", "start": 0.0, "end": 360.0},
+    {"id": "waerme_1", "factor": "raum_temp", "start": 0.0, "end": 360.0},
+    {"id": "wasser_1", "factor": "wasser", "start": 0.0, "end": 360.0}
+  ],
+  "services": [
+    {"id": "vpn", "criticality": "MEDIUM", "depends_on_factors": ["usv"], "depends_on_services": []},
+    {"id": "kasse", "criticality": "HIGH", "depends_on_factors": ["usv"], "depends_on_services": ["vpn"], "failover_delay": 5.0},
+    {"id": "klima", "criticality": "MEDIUM", "depends_on_factors": ["raum_temp"], "depends_on_services": []},
+    {"id": "sprinkler", "criticality": "MEDIUM", "depends_on_factors": ["wasser"], "depends_on_services": []}
+  ],
+  "processes": [
+    {"id": "verkauf", "criticality": "CRITICAL", "sla_minutes": 60.0, "depends_on_services": ["kasse"]},
+    {"id": "kuehlung", "criticality": "HIGH", "sla_minutes": 90.0, "depends_on_services": ["klima"], "depends_on_factors": ["usv"]},
+    {"id": "brandschutz", "criticality": "HIGH", "sla_minutes": 40.0, "depends_on_services": ["sprinkler"]}
+  ],
+  "scenarios": [
+    {"id": "sz_netz", "title": "Laengerer Netzausfall", "outage_ids": ["netz_1"]},
+    {"id": "sz_waerme", "title": "Ausfall der Raumkuehlung", "outage_ids": ["waerme_1"]},
+    {"id": "sz_wasser", "title": "Ausfall der Wasserversorgung", "outage_ids": ["wasser_1"]}
+  ],
+  "measures": [
+    {
+      "id": "m_notstrom",
+      "title": "Notstromaggregat mit Anlaufzeit",
+      "addresses_scenarios": ["sz_netz"],
+      "effective_at": 30.0,
+      "rationale": "Netzersatzanlage ueberbrueckt den Stromausfall nach kurzer Anlaufzeit und stuetzt die USV-abhaengigen Dienste.",
+      "risk_analysis_ref": "RA-2026-01"
+    },
+    {
+      "id": "m_klima",
+      "title": "Mobile Notkuehlung",
+      "addresses_scenarios": ["sz_waerme"],
+      "effective_at": 150.0,
+      "rationale": "Mobile Kuehlgeraete begrenzen den Temperaturanstieg im Serverraum.",
+      "risk_analysis_ref": "RA-2026-02"
+    },
+    {
+      "id": "m_unvollstaendig",
+      "title": "Zusaetzliche USV-Kapazitaet (Entwurf)",
+      "addresses_scenarios": ["sz_netz"],
+      "effective_at": 20.0,
+      "rationale": "Erweiterung der Batteriekapazitaet, Bezug zur Risikoanalyse noch offen."
+    }
+  ],
+  "template": "default"
+}

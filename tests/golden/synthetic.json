@@ -1,0 +1,153 @@
+{
+  "schema_version": 2,
+  "disclaimer": "Modellrechnung auf Basis der übergebenen Parameter. Ergebnisse ersetzen keine Risikoanalyse nach § 12 KRITISDachG und keine fachliche Prüfung durch den Betreiber.",
+  "meta": {
+    "name": "Synthetischer Beispielstandort",
+    "synthetic": true,
+    "unit_time": "minutes",
+    "note": "Vollstaendig synthetische Werte zu Demonstrationszwecken. Keine echten Betreiberdaten, auch nicht indirekt abgeleitet (Abschnitt 13a).",
+    "sources": [
+      "Synthetisch (keine externe Quelle); Richtwerte nur zur Plausibilitaet, siehe docs/datenquellen.md"
+    ]
+  },
+  "horizon": 360.0,
+  "factors": [
+    {
+      "id": "usv",
+      "kind": "buffer",
+      "has_outage": true,
+      "tip_time": 120.0,
+      "outage_start": 0.0,
+      "outage_end": 360.0
+    },
+    {
+      "id": "raum_temp",
+      "kind": "thermal",
+      "has_outage": true,
+      "tip_time": 70.0,
+      "outage_start": 0.0,
+      "outage_end": 360.0
+    },
+    {
+      "id": "wasser",
+      "kind": "buffer",
+      "has_outage": true,
+      "tip_time": 50.0,
+      "outage_start": 0.0,
+      "outage_end": 360.0
+    }
+  ],
+  "services": [
+    {
+      "id": "kasse",
+      "criticality": "HIGH",
+      "fail_time": 125.0,
+      "root_factor": "usv"
+    },
+    {
+      "id": "klima",
+      "criticality": "MEDIUM",
+      "fail_time": 70.0,
+      "root_factor": "raum_temp"
+    },
+    {
+      "id": "sprinkler",
+      "criticality": "MEDIUM",
+      "fail_time": 50.0,
+      "root_factor": "wasser"
+    },
+    {
+      "id": "vpn",
+      "criticality": "MEDIUM",
+      "fail_time": 120.0,
+      "root_factor": "usv"
+    }
+  ],
+  "processes": [
+    {
+      "id": "verkauf",
+      "criticality": "CRITICAL",
+      "sla_minutes": 60.0,
+      "first_tipping_point": 125.0,
+      "first_physical_tipping": 120.0,
+      "root_factor": "usv"
+    },
+    {
+      "id": "brandschutz",
+      "criticality": "HIGH",
+      "sla_minutes": 40.0,
+      "first_tipping_point": 50.0,
+      "first_physical_tipping": 50.0,
+      "root_factor": "wasser"
+    },
+    {
+      "id": "kuehlung",
+      "criticality": "HIGH",
+      "sla_minutes": 90.0,
+      "first_tipping_point": 70.0,
+      "first_physical_tipping": 70.0,
+      "root_factor": "raum_temp"
+    }
+  ],
+  "measures": [
+    {
+      "id": "m_klima",
+      "title": "Mobile Notkuehlung",
+      "effective_at": 150.0,
+      "timely": false,
+      "deadline": 70.0,
+      "affected_processes": [
+        "kuehlung"
+      ]
+    },
+    {
+      "id": "m_notstrom",
+      "title": "Notstromaggregat mit Anlaufzeit",
+      "effective_at": 30.0,
+      "timely": true,
+      "deadline": 70.0,
+      "affected_processes": [
+        "kuehlung",
+        "verkauf"
+      ]
+    },
+    {
+      "id": "m_unvollstaendig",
+      "title": "Zusaetzliche USV-Kapazitaet (Entwurf)",
+      "effective_at": 20.0,
+      "timely": true,
+      "deadline": 70.0,
+      "affected_processes": [
+        "kuehlung",
+        "verkauf"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "brandschutz",
+      "severity": "ungedeckt",
+      "reason": "Prozess 'brandschutz' ist bei 50.00 blockiert, aber keine Massnahme wirkt rechtzeitig."
+    },
+    {
+      "id": "m_klima",
+      "severity": "verspaetet",
+      "reason": "Massnahme 'm_klima' wirkt bei 150.00, aber ein betroffener Prozess ist bereits bei 70.00 blockiert."
+    },
+    {
+      "id": "m_unvollstaendig",
+      "severity": "fehlt",
+      "reason": "Massnahme 'm_unvollstaendig' ohne risk_analysis_ref."
+    },
+    {
+      "id": "sprinkler",
+      "severity": "Hinweis",
+      "reason": "Dienst 'sprinkler' haengt von Faktor(en) wasser ohne Massnahme ab."
+    },
+    {
+      "id": "sz_wasser",
+      "severity": "Hinweis",
+      "reason": "Szenario 'sz_wasser' hat keine zugeordnete Massnahme."
+    }
+  ]
+}

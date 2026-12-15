@@ -1,0 +1,11 @@
+{
+  "name": "default",
+  "title": "Resilienzplan-Entwurf nach Paragraf 13 Abs. 4 KRITISDachG",
+  "status": "Entwurf, nicht juristisch geprueft",
+  "sections": [
+    {"key": "massnahme", "heading": "Massnahme"},
+    {"key": "erwaegungen", "heading": "Zugrundeliegende Erwaegungen"},
+    {"key": "risikobezug", "heading": "Bezug zur Risikoanalyse"},
+    {"key": "szenarien", "heading": "Betroffene Szenarien und Abhaengigkeiten"}
+  ]
+}
