@@ -1,5 +1,11 @@
 # Ebene 2: Topologie aus offenen Quellen (Abschnitt 13a)
 
+> **Überholt (Entscheidung 2026-12-15):** Es werden **keine** Netztopologien
+> Dritter übernommen. Netze werden synthetisch generiert
+> (`kaskadenkompass/netgen.py`). Siehe „Netztopologien: keine Fremdquelle" in
+> `docs/datenquellen.md`. Die folgenden Quellen bleiben nur als geprüfte, nicht
+> genutzte Referenz stehen.
+
 > Erweiterte Datenquellen (SimBench, SciGRID, open-MaStR, BNetzA-SAIDI u. a.)
 > und Testdaten-Regeln siehe `docs/datenquellen.md` (Abschnitt 13b).
 

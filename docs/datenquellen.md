@@ -9,6 +9,28 @@ jeder Uebernahme zu klaeren; Originaldateien werden nicht ins Repository kopiert
 (per Skript laden oder mit Quellenangabe beilegen). Abrufdaten sind beim
 tatsaechlichen Abruf einzutragen (unten "Abrufdatum: _noch nachzutragen_").
 
+## Netztopologien: keine Fremdquelle
+Für Kaskadenkompass werden keine Netzdaten Dritter verwendet. Geprüft und verworfen wurden: Kentucky-Datenbank (Anytown, Net 3, Hanoi: CC BY-NC 4.0; KY1–KY24: keine Lizenz pro Netz), DiTEC-WDN (CC BY 4.0 auf Datensatz-Ebene, Quell-Topologien ungeklärt), Zenodo 11353195 und 10458196 (CC BY 4.0 auf Datensatz-Ebene, enthalten dieselben ungeklärten bzw. NC-Quellen). Eine Ableitung darf nicht freier lizenziert sein als ihre Quelle.
+Stattdessen: eigener Generator für synthetische Netze im Code, mit festem Seed. Jedes Netz trägt "synthetic": true und den Vermerk "Eigenentwurf, keine Fremdquelle".
+
+Weitere geprüfte und ausgeschlossene Netz-Datensätze (keine Lizenz verifiziert):
+C-Town, D-Town, L-Town, Modena, Balerma, EXN, Richmond, Rome, Jilin, New York,
+Battle-of-Water-Netze. Irische Netzdaten sind gesetzlich nicht offen (Art. 2 e
+RL 2019/1024); offen sind nur Versorgungszonen, und diese sind kein Leitungsnetz.
+
+Der Generator liegt in `kaskadenkompass/netgen.py` (Ring-, Maschen- und
+Baumnetze; Knoten, Leitungen, Puffer). Tests laufen gegen die generierten Netze
+(`tests/test_netgen.py`). Es liegen keine `.inp`-Dateien aus Fremdquellen im Repo.
+
+**Offene Punkte (Topologie):** keine lizenzgeprüfte Fremd-Topologie vorhanden;
+Kentucky-Lizenz pro Netz (KY1–KY24) offen; Irland nur Zonen, kein Leitungsnetz.
+
+Die frueher als moegliche Topologiequellen notierten Datensaetze (13b.1
+SimBench/open-MaStR/SciGRID, 13b.4 Multi-Domain) werden durch diese Entscheidung
+**nicht** als Topologiequelle verwendet; sie bleiben nur als gepruefte, nicht
+genutzte Referenz dokumentiert. Die BNetzA-Ausfalldaten (13b.2) bleiben als
+reine Kalibrierung von Zeitpunkt und Dauer erlaubt.
+
 ## 13a Ebene 3: Richtwerte (nur Plausibilitaet)
 
 Richtwerte und ihre Einstufung stehen in Abschnitt 13a der Arbeitsanweisung und
@@ -139,7 +161,8 @@ In keiner oeffentlichen Quelle belegt, daher `"synthetic": true`:
 
 ## 13b.7 Nicht uebernehmbare Kataloge
 
-- **O-Kat-Katalog: nicht uebernehmbar.** Keine Lizenz, nur Copyright-Vermerk.
-  Es werden **keine IDs und keine Texte** daraus in das Repository uebernommen.
+- **O-Kat (OpenKRITIS): nicht uebernehmbar und keine Quelle.** Keine Lizenz, nur
+  Copyright-Vermerk. Es werden **keine IDs und keine Texte** daraus in das
+  Repository uebernommen.
 
 Siehe auch `docs/ebene2_topologie.md`.

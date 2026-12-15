@@ -130,10 +130,14 @@ als Kommentar im Testcode.
 
 - **Ebene 1**: synthetische, von Hand nachrechenbare Szenarien (siehe
   `tests/test_engine_golden.py`).
-- **Ebene 2**: Topologie aus offenen Quellen, vorbereitet in
-  `docs/ebene2_topologie.md`; Originaldaten werden nicht ins Repo kopiert.
-  Erweiterte Quellenliste (Netztopologie, Ausfallkennzahlen, was synthetisch
-  bleibt, Regeln) in `docs/datenquellen.md` (Abschnitt 13b).
+- **Ebene 2 (Netztopologie): keine Fremdquelle.** Es werden keine Netzdaten
+  Dritter verwendet; Netze werden synthetisch generiert (`kaskadenkompass/netgen.py`,
+  Ring/Masche/Baum, fester Seed, Vermerk "Eigenentwurf, keine Fremdquelle").
+  Keine `.inp`-Dateien aus Fremdquellen im Repo. Geprüfte und verworfene Quellen
+  sowie Ausfallkennzahlen: `docs/datenquellen.md`.
+  - Offen: keine lizenzgeprüfte Fremd-Topologie vorhanden; Kentucky-Lizenz pro
+    Netz (KY1–KY24) ungeklärt; irische Daten nur Versorgungszonen (kein
+    Leitungsnetz).
 - **Ebene 3**: Richtwerte nur zur Plausibilitaet (siehe
   `tests/test_richtwerte_ebene3.py`). Quellen der Einschaetzung "Schwach" werden
   nur in Testfaellen mit Beispielcharakter verwendet, nie als Begruendung in
