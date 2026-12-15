@@ -41,6 +41,7 @@ Abrufdatum (je Quelle): _noch nachzutragen_.
 | **Bundesnetzagentur, Einzelstoerungsdaten (SAIDI Strom)** | Versorgungsunterbrechungen ueber drei Minuten in Nieder-/Mittelspannung, XLSX je Berichtsjahr (2013-2024), Stand 09.10.2025. 2024: 164.645 Meldungen von 830 Netzbetreibern. | **DL-DE-BY-2.0** (laut Impressum fuer XLSX-Dateien) | Kalibrierung von Haeufigkeit und Dauer (Nieder-/Mittelspannung). Spalten aus der XLSX-Kopfzeile uebernehmen. |
 | **VDE FNN** | Eigene Auswertung der Versorgungsqualitaet | Nicht geprueft | Vergleichswert. Definition weicht von der BNetzA ab, Quelle immer nennen. |
 | **US DOE, OE-417** | Stoerungsberichte, Anlage 1 nicht vertraulich, Archiv ab 2000 | US-Bundesquelle | Vergleich der Ereignistypen. Keine deutschen Netze. |
+| **EAGLE-I (ORNL, USA)** | County-Stromausfaelle, 15-Minuten-Raster, ab 2014 | **Nicht belegt** (Stand 2026-12-15: ORNL-DOI- und OSTI-Eintraege nennen kein Lizenzfeld; die Datensatz-/Globus-Seite mit dem Lizenzfeld war nicht erreichbar) | **Nicht verwenden**, bis die Lizenz auf der Datensatzseite oder im Globus-Eintrag des jeweiligen Jahres belegt ist. Ergebnis mit Datum hier nachtragen. |
 
 Referenzwert: Die BNetzA meldet fuer 2024 eine Unterbrechungsdauer unter dem
 zehnjaehrigen Mittel von 12,7 Minuten je Letztverbraucher. Ein exakter Jahreswert
@@ -49,6 +50,25 @@ genannte Wert 11,7 Minuten ist **nicht belegt und wird nicht verwendet**.
 
 Hoch- und Hoechstspannung haben keine vergleichbare Einzelstoerungsliste; diese
 Ebenen bleiben synthetisch.
+
+### 13b.2a BNetzA-Spalten (Ableitung noch offen)
+
+Die Spalten sollen aus der Kopfzeile der Datei `VersUnterbr2024.xlsx` (und der
+Vorjahre) abgeleitet und mit der FNN-Erfassungssystematik abgeglichen werden
+(VDE-Dokument "Erfassungsschema A und B, 2020").
+
+Status 2026-12-15: **offen.** Weder die XLSX-Datei noch das FNN-Dokument liegen
+im Arbeitsbereich vor. Die Spalten werden **nicht geraten**. Vorgehen, sobald die
+Datei lokal bereitsteht (vom Nutzer heruntergeladen, nicht von der Software):
+
+1. Kopfzeile der XLSX auslesen und hier woertlich eintragen.
+2. Jede Spalte dem FNN-Erfassungsschema A bzw. B (2020) zuordnen.
+3. Nur Zeitpunkt und Dauer der Unterbrechungen uebernehmen; keine betreiber-
+   oder anlagenbezogenen Felder.
+
+Die Rohdatei wird nicht ins Repository kopiert. Lizenz der XLSX:
+Datenlizenz Deutschland - Namensnennung - 2.0, "Quelle: Bundesnetzagentur"
+(Namensnennung im README).
 
 ## 13b.3 Telekommunikation und Wasser
 

@@ -23,6 +23,10 @@ Lueckenbericht.
   **ohne Abhaengigkeiten ausser der Python-Standardbibliothek**.
 - **Keine echten Betreiberdaten** im Repository. Alle Beispiele tragen
   `"synthetic": true`.
+- **Das Werkzeug misst keine echten Kaskaden.** Externe Ausfallquellen (z. B.
+  BNetzA-Stoerungsdaten) validieren ausschliesslich **Zeitpunkt und Dauer** der
+  Ausfaelle. Puffer, Dienste, Abhaengigkeiten und Kipp-Schwellen bleiben
+  synthetisch; das Modell leitet daraus keine real gemessenen Kaskaden ab.
 
 ## Namenspruefung (Abschnitt 0)
 
@@ -163,7 +167,9 @@ uebernommen, siehe `docs/datenquellen.md`):
 - **Bundesnetzagentur, Einzelstoerungsdaten (SAIDI)** — DL-DE-BY-2.0, "Quelle:
   Bundesnetzagentur".
 - **Multi-Domain-Datensatz** (DOI 10.21227/2m92-9f70, Okeukwu-Ogbonnaya, IEEE
-  DataPort) — CC BY 4.0.
+  DataPort) — CC BY 4.0 (vor Uebernahme auf der Seite bestaetigen).
+- **DWD CDC-OpenData** — CC BY 4.0, Quellenvermerk "Source: Deutscher
+  Wetterdienst".
 
 ## Lizenz
 

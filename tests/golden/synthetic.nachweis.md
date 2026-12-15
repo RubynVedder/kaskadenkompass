@@ -2,6 +2,8 @@
 
 > Modellrechnung. Ergebnisse ersetzen keine Risikoanalyse. Vor Verwendung durch den Betreiber fachlich pruefen.
 
+> Das Werkzeug misst keine echten Kaskaden. Externe Ausfallquellen validieren nur Zeitpunkt und Dauer der Ausfaelle; Puffer, Dienste, Abhaengigkeiten und Kipp-Schwellen bleiben synthetisch.
+
 **SYNTHETISCHE DATEN**
 
 Standort: Synthetischer Beispielstandort  

@@ -214,6 +214,14 @@ class TestFailoverDelay(unittest.TestCase):
         r = build(services=[{"id": "s", "criticality": "LOW"}])
         self.assertIsNone(r.service_by_id["s"].fail_time)
 
+    def test_no_reset_function_remains(self):
+        # Aenderung 1: die Ruecksetzfunktion (sustained_failure_time) ist
+        # entfernt und existiert nirgends mehr.
+        import kaskadenkompass.engine as engine
+        import kaskadenkompass.rules as rules
+        self.assertFalse(hasattr(engine, "sustained_failure_time"))
+        self.assertFalse(hasattr(rules, "sustained_failure_time"))
+
 
 class TestServiceAndProcess(unittest.TestCase):
     def test_blocked_by_service(self):

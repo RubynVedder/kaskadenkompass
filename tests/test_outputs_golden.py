@@ -136,6 +136,20 @@ class TestSvgSecurity(unittest.TestCase):
         self.assertIn("&lt;script", svg)
 
 
+class TestDisclaimer(unittest.TestCase):
+    def test_disclaimer_is_verbatim(self):
+        # Aenderung 9 / 6.2: JSON-Disclaimer ist wortgleich festgelegt.
+        from kaskadenkompass import DISCLAIMER
+        expected = ("Modellrechnung auf Basis der übergebenen Parameter. "
+                    "Ergebnisse ersetzen keine Risikoanalyse nach § 12 "
+                    "KRITISDachG und keine fachliche Prüfung durch den "
+                    "Betreiber.")
+        self.assertEqual(DISCLAIMER, expected)
+        model, result, gaps = _result_and_gaps()
+        obj = json.loads(render_json.render(result, gaps))
+        self.assertEqual(obj["disclaimer"], expected)
+
+
 class TestNieAndGaps(unittest.TestCase):
     def _model(self):
         # Prozess haengt an einem Dienst ohne Abhaengigkeiten -> faellt nie aus.

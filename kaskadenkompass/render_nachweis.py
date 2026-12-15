@@ -17,6 +17,12 @@ from .model import Model
 NACHWEIS_HINWEIS = ("Modellrechnung. Ergebnisse ersetzen keine Risikoanalyse. "
                     "Vor Verwendung durch den Betreiber fachlich pruefen.")
 
+# Grenze (Arbeitsanweisung Punkt 5): das Werkzeug misst keine echten Kaskaden.
+NACHWEIS_GRENZE = ("Das Werkzeug misst keine echten Kaskaden. Externe "
+                   "Ausfallquellen validieren nur Zeitpunkt und Dauer der "
+                   "Ausfaelle; Puffer, Dienste, Abhaengigkeiten und "
+                   "Kipp-Schwellen bleiben synthetisch.")
+
 TEMPLATES_DIR = os.path.join(os.path.dirname(__file__), "templates")
 
 # How to fill the standard section keys. The template provides the ORDER and the
@@ -86,6 +92,8 @@ def render(result: EngineResult, template: dict) -> str:
     lines.append(f"# {title}")
     lines.append("")
     lines.append(f"> {NACHWEIS_HINWEIS}")
+    lines.append("")
+    lines.append(f"> {NACHWEIS_GRENZE}")
     lines.append("")
     if model.meta.synthetic:
         lines.append("**SYNTHETISCHE DATEN**")
