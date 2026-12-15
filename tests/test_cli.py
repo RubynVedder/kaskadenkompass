@@ -28,6 +28,32 @@ class TestExitCodes(unittest.TestCase):
             code = main(["validate", EXAMPLE])
         self.assertEqual(code, 0)
 
+    def test_warning_still_exits_zero(self):
+        # Abschnitt 4/8: unbekannte Felder sind nur Warnungen (stderr) und
+        # fuehren NICHT zu Exit-Code 1. Ein Lauf mit Warnung endet mit 0.
+        data = {
+            "schema_version": 2,
+            "meta": {"name": "x", "synthetic": True, "unit_time": "minutes",
+                     "farbe": "blau"},  # unbekanntes Feld -> Warnung
+            "factors": [{"id": "f", "kind": "buffer", "initial": 10.0,
+                         "burn_rate": 1.0}],
+            "outages": [{"id": "o", "factor": "f", "start": 0.0, "end": 20.0}],
+            "services": [], "processes": [], "scenarios": [], "measures": [],
+        }
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False,
+                                         encoding="utf-8") as handle:
+            json.dump(data, handle)
+            path = handle.name
+        try:
+            out, err = io.StringIO(), io.StringIO()
+            with redirect_stdout(out), redirect_stderr(err):
+                code = main(["run", path, "--format", "json"])
+            self.assertEqual(code, 0)                 # Exit 0 trotz Warnung
+            self.assertIn("Warnung", err.getvalue())  # Warnung auf stderr
+            json.loads(out.getvalue())                # gueltige Ausgabe
+        finally:
+            os.unlink(path)
+
     def test_missing_file_exit_one(self):
         err = io.StringIO()
         with redirect_stderr(err):

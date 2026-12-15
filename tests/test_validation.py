@@ -159,6 +159,37 @@ class TestStructuralValidation(unittest.TestCase):
             parse_model(data)
         self.assertTrue(any("initial" in e for e in ctx.exception.errors))
 
+    def test_value_bounds_all_fields(self):
+        # Abschnitt 4: initial>0, burn_rate>0, max_rise>0, rise_rate>0,
+        # sla_minutes>0, effective_at>=0, failover_delay>=0.
+        def expect_error(sections, needle):
+            with self.assertRaises(ValidationError) as ctx:
+                parse_model(model_dict(**sections))
+            self.assertTrue(any(needle in e for e in ctx.exception.errors),
+                            f"{needle}: {ctx.exception.errors}")
+
+        expect_error({"factors": [{"id": "f", "kind": "buffer",
+                                   "initial": 1.0, "burn_rate": 0.0}]},
+                     "burn_rate")
+        expect_error({"factors": [{"id": "t", "kind": "thermal",
+                                   "max_rise": 0.0, "rise_rate": 1.0}]},
+                     "max_rise")
+        expect_error({"factors": [{"id": "t", "kind": "thermal",
+                                   "max_rise": 5.0, "rise_rate": 0.0}]},
+                     "rise_rate")
+        expect_error({"processes": [{"id": "p", "criticality": "LOW",
+                                     "sla_minutes": 0.0}]}, "sla_minutes")
+        expect_error({"scenarios": [{"id": "sz", "title": "x",
+                                     "outage_ids": []}],
+                      "measures": [{"id": "m", "title": "M",
+                                    "addresses_scenarios": ["sz"],
+                                    "effective_at": -1.0}]}, "effective_at")
+        expect_error({"factors": [{"id": "f", "kind": "buffer", "initial": 1.0,
+                                   "burn_rate": 1.0}],
+                      "services": [{"id": "s", "criticality": "LOW",
+                                    "depends_on_factors": ["f"],
+                                    "failover_delay": -1.0}]}, "failover_delay")
+
     def test_sources_required_when_not_synthetic(self):
         # Abschnitt 3: meta.sources ist Pflicht, wenn synthetic false ist.
         data = model_dict()
