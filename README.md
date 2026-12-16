@@ -1,14 +1,41 @@
-# Kaskadenkompass
+# Kaskadenkompass by Rubyn AI
 
-**Arbeitsname** (wird vor einer Veroeffentlichung geprueft und ggf. geaendert).
+🇬🇧 [English version](README.en.md)
 
-Kaskadenkompass ist ein eigenstaendiges, lokal laufendes Kommandozeilenwerkzeug.
-Es nimmt eine Beschreibung physischer Puffer, Dienste, Prozesse und
-Abhaengigkeiten entgegen und berechnet, wann Puffer aufgebraucht sind, wann
-Dienste ausfallen, welche Prozesse dadurch blockiert werden und welche
-Massnahmen zeitlich rechtzeitig wirken. Daraus entsteht ein **Entwurf** fuer die
-Gliederung eines Resilienzplans nach Paragraf 13 Abs. 4 KRITISDachG samt
-Lueckenbericht.
+**Wann kippt Ihr Standort – und hält Ihr Resilienzplan?**
+Kaskadenkompass rechnet minutengenau durch, wann bei einem Ausfall Puffer (USV, Wasser, Raumtemperatur) aufgebraucht sind, welche Dienste dadurch ausfallen, welche Prozesse blockieren – und ob Ihre Maßnahmen **rechtzeitig** wirken. Daraus entsteht ein **Entwurf** für den Resilienzplan nach § 13 Abs. 4 KRITISDachG samt Lückenbericht.
+Läuft komplett lokal: offline, ohne Konto, ohne Cloud, ohne Telemetrie, nur Python-Standardbibliothek. Apache-2.0.
+
+⬇️ **Download:** https://github.com/RubynVedder/kaskadenkompass/releases/latest (ZIP, Python 3.10+ auf Windows/Linux/Mac)
+🎬 **Erklärvideo:** [https://youtu.be/f3IMbRhpmBg](https://youtu.be/f3IMbRhpmBg)
+
+[![Kaskadenkompass Erklärvideo](docs/thumb.png)](https://youtu.be/f3IMbRhpmBg)
+
+🌐 **Projektseite:** https://rubynvedder.github.io/kaskadenkompass/
+
+> ⚠️ Modellrechnung, keine Risikoanalyse nach § 12 KRITISDachG und keine Rechtsberatung. Alle Beispieldaten sind synthetisch.
+
+Schwester-Werkzeug zu [KRITIS-CRS](https://github.com/RubynVedder/kritis-crs) (Kaskaden-/Notbetriebs-Simulator im Browser).
+
+## Welches Problem es löst
+
+Ausfälle laufen als **Kaskade**: Der Strom fällt aus, die USV hält 120 Minuten, dann fällt das VPN, dann die Kasse, dann steht der Verkauf. Das Wasser ist nach 50 Minuten weg – damit die Sprinkleranlage und der Brandschutz. Solche Ketten rechnet im Alltag kaum jemand durch, und Maßnahmen wie eine mobile Notkühlung wirken oft erst, **nachdem** der Prozess schon gekippt ist.
+
+## Was Kaskadenkompass macht
+
+1. **Eingabe:** eine JSON-Datei mit Faktoren (Puffer, thermisch), Diensten, Prozessen (Kritikalität, SLA), Szenarien und Maßnahmen.
+2. **Rechnung:** Kipppunkt je Faktor, Ausfall je Dienst (frühester Ausfall der Abhängigkeiten + Failover-Verzögerung), Blockade je Prozess – deterministisch, Byte für Byte reproduzierbar.
+3. **Maßnahmen-Check:** wirkt jede Maßnahme vor dem frühesten Kipppunkt der betroffenen Prozesse? → rechtzeitig / verspätet / ohne Nachweis.
+4. **Lückenbericht** in vier Schweregraden: ungedeckt · verspätet · fehlt · Hinweis.
+5. **Ausgaben:** Terminal (`text`), Schnittstelle (`json`), Diagramm (`svg`), Resilienzplan-Entwurf (`nachweis`, Markdown).
+
+## Schnellstart
+
+```
+# ZIP entpacken, im Ordner:
+python3 -m kaskadenkompass run examples/synthetic_standort.json --format text
+python3 -m kaskadenkompass run examples/synthetic_standort.json --format nachweis --out plan.md
+```
 
 ## Grenzen und Status (bitte zuerst lesen)
 
@@ -28,21 +55,6 @@ Lueckenbericht.
   Ausfaelle. Puffer, Dienste, Abhaengigkeiten und Kipp-Schwellen bleiben
   synthetisch; das Modell leitet daraus keine real gemessenen Kaskaden ab.
 
-## Namenspruefung (Abschnitt 0)
-
-Der Name Kaskadenkompass ist vom Auftraggeber festgelegt (2026-12-15). Vorab-Check
-des Repositorys:
-
-- **PyPI: bestaetigt — kein Treffer am 2026-12-15** (API-Abfrage
-  `pypi.org/pypi/kaskadenkompass/json` liefert HTTP 404; die HTML-Seite
-  `pypi.org/project/kaskadenkompass` war durch einen Bot-Schutz nicht ladbar, die
-  JSON-API ist fuer die Existenz eines Pakets aber massgeblich).
-- **GitHub: bestaetigt — kein Treffer am 2026-12-15** (`gh search repos
-  kaskadenkompass` und `gh search repos kaskaden-kompass`, angemeldet als Konto
-  RubynVedder, je 0 Treffer).
-
-Ein kuenftiger Treffer wuerde eine erneute Entscheidung erfordern (Abschnitt 0).
-
 ## Installation
 
 Keine Installation noetig. Python 3.10 oder neuer:
@@ -58,7 +70,7 @@ pip install .
 kaskadenkompass --version
 ```
 
-## Verwendung (Abschnitt 8)
+## Verwendung
 
 ```
 kaskadenkompass run EINGABE.json [--format text|json|svg|nachweis] [--out PFAD] [--ascii] [--template NAME_ODER_PFAD] [--force]
@@ -101,7 +113,7 @@ tragen. Zahlen werden auf zwei Nachkommastellen gerundet, nie erreichte Werte al
 
 - **text**: Zeitleiste, 60 Zeichen breit, mit `--ascii` ohne Sonderzeichen.
 - **json**: versioniertes Schema, Schnittstelle fuer eine spaetere, optionale
-  Anbindung an KRITIS-CRS (Abschnitt 9). Enthaelt den Haftungstext wortgleich.
+  Anbindung an KRITIS-CRS. Enthaelt den Haftungstext wortgleich.
 - **svg**: dunkles, farbenblind-freundliches Zeitdiagramm; Zustaende zusaetzlich
   durch Form unterscheidbar; kein JavaScript, keine externen Referenzen.
 - **nachweis**: Markdown-Entwurf des Resilienzplans nach austauschbarer Vorlage.
@@ -126,7 +138,7 @@ Die Golden-Tests mit Handrechnung (Ebene 1, Abschnitt 13a) sind der wichtigste
 Teil: jede Regel aus Abschnitt 5 hat mindestens einen Fall, der Rechenweg steht
 als Kommentar im Testcode.
 
-## Testdaten (Abschnitt 13a)
+## Testdaten
 
 - **Ebene 1**: synthetische, von Hand nachrechenbare Szenarien (siehe
   `tests/test_engine_golden.py`).
@@ -143,21 +155,18 @@ als Kommentar im Testcode.
   nur in Testfaellen mit Beispielcharakter verwendet, nie als Begruendung in
   Ausgaben.
 
-## Offene Punkte (Abschnitt 14, vom Auftraggeber zu klaeren)
+## Offene Punkte
 
 Diese Punkte werden **nicht selbst entschieden**:
 
-1. Name: festgelegt; Vorab-Check auf PyPI/GitHub erledigt (siehe oben). Ein
-   kuenftiger Treffer wuerde eine erneute Entscheidung erfordern.
-2. Code-Lizenz: Apache-2.0 festgelegt (erledigt, siehe `LICENSE`).
-3. Verhaeltnis zu KRITIS-CRS: eigenstaendig, mit spaeterer optionaler Anbindung.
-4. BBK-Vorlage: laut BBK-FAQ (Stand 3. Dezember 2026) noch nicht veroeffentlicht;
+1. Verhaeltnis zu KRITIS-CRS: eigenstaendig, mit spaeterer optionaler Anbindung.
+2. BBK-Vorlage: laut BBK-FAQ (Stand 3. Dezember 2026) noch nicht veroeffentlicht;
    bis dahin gilt die Standardvorlage.
-5. Ohne Betreiberdaten bleibt das Werkzeug ein Demonstrator; die Rechenregeln
+3. Ohne Betreiberdaten bleibt das Werkzeug ein Demonstrator; die Rechenregeln
    sind nicht gegen echte Anlagen geprueft.
-6. Rechtliche Einordnung des Nachweis-Entwurfs ist nicht geprueft.
-7. Spalten der BNetzA-XLSX-Datei: aus der Kopfzeile ableiten und abgleichen.
-8. SciGRID: Datenlizenz klaeren, bis dahin ausgeschlossen.
+4. Rechtliche Einordnung des Nachweis-Entwurfs ist nicht geprueft.
+5. Spalten der BNetzA-XLSX-Datei: aus der Kopfzeile ableiten und abgleichen.
+6. SciGRID: Datenlizenz klaeren, bis dahin ausgeschlossen.
 
 ## Offene Rechtsfragen (ungeklaert, nicht entschieden)
 
@@ -169,7 +178,7 @@ Diese Punkte sind **ungeklaert** und werden hier nur markiert, nicht entschieden
   nicht neu geprueft. Bis dahin gilt die Standardvorlage.
 - **Nachweis-Entwurf:** juristisch nicht geprueft.
 
-## Namensnennung (Abschnitt 13b.6)
+## Namensnennung
 
 Sobald Daten aus den folgenden offenen Quellen tatsaechlich uebernommen werden,
 ist die Namensnennung hier Pflicht (derzeit ist **keine** externe Quelle
@@ -187,5 +196,10 @@ uebernommen, siehe `docs/datenquellen.md`):
 
 ## Lizenz
 
-**Apache-2.0** (vom Auftraggeber bestaetigt 2026-12-15). Vollstaendiger Text in
+**Apache-2.0**. Vollstaendiger Text in
 `LICENSE`. Keine Rechtsberatung, keine Gewaehr.
+
+---
+Ideen, Konzeptionen und Umsetzungen in Zusammenarbeit mit Richel Vedder.
+
+Apache-2.0 · © 2026 Rubyn AI
