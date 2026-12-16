@@ -570,7 +570,14 @@ def _check_cross_references(factors, outages, services, processes, scenarios,
     outage_ids = {o.id for o in outages}
     scenario_ids = {s.id for s in scenarios}
 
+    seen_factor: dict[str, str] = {}
     for o in outages:
+        if o.factor and o.factor in seen_factor:
+            errors.append(f"Ausfall '{o.id}': Faktor '{o.factor}' hat bereits den "
+                          f"Ausfall '{seen_factor[o.factor]}'. Pro Faktor ist nur ein "
+                          f"Ausfallintervall erlaubt (sonst wuerde einer still ignoriert).")
+        elif o.factor:
+            seen_factor[o.factor] = o.id
         if o.factor and o.factor not in factor_ids:
             errors.append(f"Ausfall '{o.id}' verweist auf unbekannten Faktor "
                           f"'{o.factor}'.")

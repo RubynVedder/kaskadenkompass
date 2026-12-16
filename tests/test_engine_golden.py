@@ -35,15 +35,18 @@ class TestBuffer(unittest.TestCase):
             outages=[{"id": "o", "factor": "usv", "start": 0.0, "end": 360.0}])
         self.assertEqual(r.factor_by_id["usv"].tip_time, 120.0)
 
-    def test_end_of_interval_conservative(self):
+    def test_buffer_outlasts_outage(self):
         # 5.1 Grenzfall: Puffer nicht aufgebraucht vor Intervallende.
         # Rechenweg: t_buf = 0 + 120/1 = 120, aber Intervall endet bei 100.
-        # Konservative Annahme: Faktor gilt am Ende (100) als gekippt.
+        # Versorgung ist vorher zurueck -> Faktor kippt nie.
         r = build(
             factors=[{"id": "usv", "kind": "buffer", "initial": 120.0,
                       "burn_rate": 1.0}],
             outages=[{"id": "o", "factor": "usv", "start": 0.0, "end": 100.0}])
-        self.assertEqual(r.factor_by_id["usv"].tip_time, 100.0)
+        fr = r.factor_by_id["usv"]
+        self.assertIsNone(fr.tip_time)
+        self.assertEqual(factor_state_at(fr, 50.0), "impaired")
+        self.assertEqual(factor_state_at(fr, 150.0), "intact")
 
     def test_depletion_equals_end(self):
         # 5.1 Grenzfall: t_buf faellt genau auf das Intervallende.
@@ -74,6 +77,16 @@ class TestBuffer(unittest.TestCase):
         self.assertEqual(factor_state_at(fr, 200.0), "tipped")
 
 
+class TestDuplicateOutage(unittest.TestCase):
+    def test_two_outages_same_factor_rejected(self):
+        with self.assertRaises(Exception) as cm:
+            build(factors=[{"id": "usv", "kind": "buffer", "initial": 120.0,
+                            "burn_rate": 1.0}],
+                  outages=[{"id": "o1", "factor": "usv", "start": 0.0, "end": 50.0},
+                           {"id": "o2", "factor": "usv", "start": 200.0, "end": 400.0}])
+        self.assertIn("nur ein", str(cm.exception.__dict__) + str(cm.exception))
+
+
 class TestThermal(unittest.TestCase):
     def test_reached_within_interval(self):
         # 5.2: max_rise 35, rise 0.5, Ausfall 0..360.
@@ -87,12 +100,12 @@ class TestThermal(unittest.TestCase):
     def test_not_reached_outside_interval(self):
         # 5.2 Grenzfall: Erreichen ausserhalb des Intervalls.
         # Rechenweg: t_rise = 0 + 35/0.05 = 700 > 360.
-        # Konservativ: gekippt am Intervallende 360.
+        # Versorgung vorher zurueck -> kippt nicht.
         r = build(
             factors=[{"id": "temp", "kind": "thermal", "max_rise": 35.0,
                       "rise_rate": 0.05}],
             outages=[{"id": "o", "factor": "temp", "start": 0.0, "end": 360.0}])
-        self.assertEqual(r.factor_by_id["temp"].tip_time, 360.0)
+        self.assertIsNone(r.factor_by_id["temp"].tip_time)
 
 
 class TestPhysicalRatio(unittest.TestCase):
@@ -251,7 +264,7 @@ class TestServiceAndProcess(unittest.TestCase):
 
     def test_not_blocked_by_mere_impairment(self):
         # 5.6: Blosse Beeintraechtigung blockiert keinen Prozess.
-        # Rechenweg: Puffer 120/1, Ausfall 0..100 -> kippt erst bei 100 (Ende).
+        # Rechenweg: Puffer 120/1, Ausfall 0..100 -> Puffer reicht, kippt nie.
         # Bei t=50 ist der Faktor nur beeintraechtigt (remaining 70, ratio 0.58),
         # der Dienst noch nicht ausgefallen, der Prozess nicht blockiert.
         r = build(
@@ -265,8 +278,9 @@ class TestServiceAndProcess(unittest.TestCase):
         self.assertEqual(factor_state_at(r.factor_by_id["f"], 50.0), "impaired")
         self.assertEqual(service_state_at(r, "s", 50.0), "up")
         self.assertEqual(process_state_at(r, "p", 50.0), "ok")
-        # ...und ab dem Ende (100) ist er dann gekippt/blockiert:
-        self.assertEqual(process_state_at(r, "p", 100.0), "blocked")
+        # ...und auch nach dem Ende (100) nicht: der Puffer hat gereicht.
+        self.assertEqual(process_state_at(r, "p", 100.0), "ok")
+        self.assertEqual(factor_state_at(r.factor_by_id["f"], 100.0), "intact")
 
     def test_first_tipping_vs_first_physical_separate(self):
         # 5.6: first_tipping_point und first_physical_tipping getrennt.

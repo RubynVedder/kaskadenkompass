@@ -14,14 +14,15 @@ werden durch `tests/test_docs.py` gegengeprueft.
 - Ausgangsverhaeltnis: `R(t) = max(0, (initial - burn_rate * (t - outage_start)) / initial)`.
 - Kipp-Zeitpunkt:
   *T(f) = outage_start + (1 - min_physical_ratio) * initial / burn_rate*
-- Liegt T(f) nach dem Intervallende, gilt T(f) = outage_end (konservativ).
+- Liegt T(f) nach dem Intervallende, kippt der Faktor nicht: Die Versorgung ist
+  zurueck, bevor der Puffer erschoepft ist. Bei `burn_rate = 0` kippt er nie.
 - Bei `min_physical_ratio = 0` ist T(f) der Zeitpunkt des vollstaendigen
   Aufbrauchens. Kein Nachladen waehrend des Ausfalls.
 
 ## 5.2 Thermische Faktoren
 - Erreichen des zulaessigen Anstiegs:
   *t_rise = outage_start + max_rise / rise_rate*
-- Liegt t_rise nach dem Intervallende, gilt T(f) = outage_end (konservativ),
+- Liegt t_rise nach dem Intervallende, kippt der Faktor nicht,
   sonst T(f) = t_rise. `min_physical_ratio` gilt nicht fuer thermische Faktoren.
 
 ## 5.3 Irreversibilitaet

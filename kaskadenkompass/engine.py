@@ -77,8 +77,9 @@ def factor_tip_time(factor: Factor, outage: Outage | None) -> float | None:
     5.4 a buffer tips once the ratio R(t) reaches or falls below
         min_physical_ratio. With min_physical_ratio == 0 this is the moment of
         full depletion. min_physical_ratio applies to buffers only.
-    Conservative rule (5.1/5.2): if the threshold is not reached before the end
-        of the outage interval, the factor is treated as tipped at the end.
+    5.1/5.2 interval end: if the threshold is not reached by the end of the
+        outage interval, supply is restored first and the factor never tips
+        (None). Rate 0 likewise never tips.
     5.3 irreversibility is a property of how the result is used downstream: a
         tip_time, once set, is never cleared.
     """
@@ -95,16 +96,11 @@ def factor_tip_time(factor: Factor, outage: Outage | None) -> float | None:
         rate = factor.rise_rate if factor.rise_rate is not None else 0.0
 
     if rate <= 0:
-        # never depletes / never heats up within the interval -> conservative
-        t_phys = INF
-    else:
-        t_phys = start + capacity * (1.0 - mpr) / rate
-
-    if t_phys < start:
-        t_phys = start
+        return None  # never depletes / never heats up
+    t_phys = max(start, start + capacity * (1.0 - mpr) / rate)
     if t_phys <= end:
         return t_phys
-    return end  # conservative: tipped at end of the outage interval
+    return None  # outage ends before the threshold is reached: survives
 
 
 # --- main computation --------------------------------------------------------
@@ -317,10 +313,12 @@ def factor_state_at(fr: FactorResult, t: float) -> str:
     impaired : within the outage but before the tip time (5.4 Beeintraechtigung)
     tipped   : at or after the tip time (irreversible, 5.3)
     """
-    if fr.tip_time is None or fr.outage_start is None:
+    if fr.outage_start is None:
         return "intact"
     if t < fr.outage_start:
         return "intact"
+    if fr.tip_time is None:  # survived the outage: impaired during, intact after
+        return "impaired" if fr.outage_end is not None and t < fr.outage_end else "intact"
     if t >= fr.tip_time:
         return "tipped"
     return "impaired"
