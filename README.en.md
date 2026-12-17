@@ -35,7 +35,7 @@ Outages run as a **cascade**: the grid fails, the UPS lasts 120 minutes, then th
 # unzip, then inside the folder:
 python3 -m kaskadenkompass run examples/synthetic_standort.json --format text
 python3 -m kaskadenkompass run examples/synthetic_standort.json --format nachweis --out plan.md
-python3 -m unittest discover -s tests -p "test_*.py"   # 84 tests
+python3 -m unittest discover -s tests -p "test_*.py"   # 85 tests
 ```
 
 Exit codes: `0` success, `1` file/JSON/validation/write error, `2` wrong arguments.

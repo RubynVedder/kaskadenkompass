@@ -40,24 +40,24 @@ python3 -m kaskadenkompass run examples/synthetic_standort.json --format nachwei
 ## Grenzen und Status (bitte zuerst lesen)
 
 - Kaskadenkompass ist eine **Modellrechnung**, **keine Risikoanalyse** im Sinne
-  von Paragraf 12 KRITISDachG.
+  von § 12 KRITISDachG.
 - Es bewertet **nicht**, ob ein Betreiber rechtskonform ist, und klassifiziert
   **keine** Anlage als kritisch.
 - Es erzeugt **keine Rechtsberatung**.
 - Der Nachweis-Entwurf und die Standardvorlage sind ein **Entwurf** und
-  **nicht juristisch geprueft**.
-- Es laeuft **ohne Netzwerkzugriff, ohne Telemetrie, ohne Cloud-Anbindung** und
-  **ohne Abhaengigkeiten ausser der Python-Standardbibliothek**.
+  **nicht juristisch geprüft**.
+- Es läuft **ohne Netzwerkzugriff, ohne Telemetrie, ohne Cloud-Anbindung** und
+  **ohne Abhängigkeiten ausser der Python-Standardbibliothek**.
 - **Keine echten Betreiberdaten** im Repository. Alle Beispiele tragen
   `"synthetic": true`.
 - **Das Werkzeug misst keine echten Kaskaden.** Externe Ausfallquellen (z. B.
-  BNetzA-Stoerungsdaten) validieren ausschliesslich **Zeitpunkt und Dauer** der
-  Ausfaelle. Puffer, Dienste, Abhaengigkeiten und Kipp-Schwellen bleiben
+  BNetzA-Störungsdaten) validieren ausschliesslich **Zeitpunkt und Dauer** der
+  Ausfälle. Puffer, Dienste, Abhängigkeiten und Kipp-Schwellen bleiben
   synthetisch; das Modell leitet daraus keine real gemessenen Kaskaden ab.
 
 ## Installation
 
-Keine Installation noetig. Python 3.10 oder neuer:
+Keine Installation nötig. Python 3.10 oder neuer:
 
 ```
 python3 -m kaskadenkompass --version
@@ -90,31 +90,31 @@ Exit-Codes: `0` erfolgreich, `1` Datei-/JSON-/Validierungs-/Schreibfehler,
 
 ## Modell: Dienstausfall mit Failover (Schema-Version 2)
 
-Ein Dienst faellt zum **fruehesten** Ausfall einer seiner Abhaengigkeiten aus,
-zuzueglich seiner eigenen Failover-Verzoegerung:
+Ein Dienst fällt zum **frühesten** Ausfall einer seiner Abhängigkeiten aus,
+zuzüglich seiner eigenen Failover-Verzögerung:
 
 ```
-F(d) = min(T(f) fuer Faktorabhaengigkeiten, F(e) fuer Dienstabhaengigkeiten) + failover_delay(d)
+F(d) = min(T(f) für Faktorabhängigkeiten, F(e) für Dienstabhängigkeiten) + failover_delay(d)
 ```
 
 `failover_delay` (je Dienst optional, >= 0, Standard 0) ist die Zeit bis zum
-Ausfall nach dem Wegfall einer Abhaengigkeit, nicht die Zeit bis zur
-Wiederherstellung. Hat ein Dienst keine Abhaengigkeiten, faellt er nie aus. Ein
-Prozess ist beim fruehesten Ereignis blockiert (Dienstausfall oder direkt
+Ausfall nach dem Wegfall einer Abhängigkeit, nicht die Zeit bis zur
+Wiederherstellung. Hat ein Dienst keine Abhängigkeiten, fällt er nie aus. Ein
+Prozess ist beim frühesten Ereignis blockiert (Dienstausfall oder direkt
 gekippter Faktor).
 
 Die Eingabe nutzt **`schema_version: 2`**. Version 1 wird mit einer klaren
 Meldung abgelehnt. Thermische Faktoren nutzen `max_rise` (nicht `max_temp`);
-`min_physical_ratio` gilt nur fuer Puffer; Prozesse koennen `depends_on_factors`
+`min_physical_ratio` gilt nur für Puffer; Prozesse können `depends_on_factors`
 tragen. Zahlen werden auf zwei Nachkommastellen gerundet, nie erreichte Werte als
 `nie` ausgegeben. Details in `docs/rechenregeln.md`.
 
 ## Ausgaben
 
 - **text**: Zeitleiste, 60 Zeichen breit, mit `--ascii` ohne Sonderzeichen.
-- **json**: versioniertes Schema, Schnittstelle fuer eine spaetere, optionale
-  Anbindung an KRITIS-CRS. Enthaelt den Haftungstext wortgleich.
-- **svg**: dunkles, farbenblind-freundliches Zeitdiagramm; Zustaende zusaetzlich
+- **json**: versioniertes Schema, Schnittstelle für eine spätere, optionale
+  Anbindung an KRITIS-CRS. Enthält den Haftungstext wortgleich.
+- **svg**: dunkles, farbenblind-freundliches Zeitdiagramm; Zustände zusätzlich
   durch Form unterscheidbar; kein JavaScript, keine externen Referenzen.
 - **nachweis**: Markdown-Entwurf des Resilienzplans nach austauschbarer Vorlage.
 
@@ -150,54 +150,54 @@ als Kommentar im Testcode.
   - Offen: keine lizenzgeprüfte Fremd-Topologie vorhanden; Kentucky-Lizenz pro
     Netz (KY1–KY24) ungeklärt; irische Daten nur Versorgungszonen (kein
     Leitungsnetz).
-- **Ebene 3**: Richtwerte nur zur Plausibilitaet (siehe
-  `tests/test_richtwerte_ebene3.py`). Quellen der Einschaetzung "Schwach" werden
-  nur in Testfaellen mit Beispielcharakter verwendet, nie als Begruendung in
+- **Ebene 3**: Richtwerte nur zur Plausibilität (siehe
+  `tests/test_richtwerte_ebene3.py`). Quellen der Einschätzung "Schwach" werden
+  nur in Testfällen mit Beispielcharakter verwendet, nie als Begründung in
   Ausgaben.
 
 ## Offene Punkte
 
-Diese Punkte werden **nicht selbst entschieden**:
+Noch nicht abgeschlossen:
 
-1. Verhaeltnis zu KRITIS-CRS: eigenstaendig, mit spaeterer optionaler Anbindung.
-2. BBK-Vorlage: laut BBK-FAQ (Stand 3. Dezember 2026) noch nicht veroeffentlicht;
+1. Verhältnis zu KRITIS-CRS: eigenständig, mit späterer optionaler Anbindung.
+2. BBK-Vorlage: laut BBK-FAQ (Stand 3. Dezember 2026) noch nicht veröffentlicht;
    bis dahin gilt die Standardvorlage.
 3. Ohne Betreiberdaten bleibt das Werkzeug ein Demonstrator; die Rechenregeln
-   sind nicht gegen echte Anlagen geprueft.
-4. Rechtliche Einordnung des Nachweis-Entwurfs ist nicht geprueft.
+   sind nicht gegen echte Anlagen geprüft.
+4. Rechtliche Einordnung des Nachweis-Entwurfs ist nicht geprüft.
 5. Spalten der BNetzA-XLSX-Datei: aus der Kopfzeile ableiten und abgleichen.
-6. SciGRID: Datenlizenz klaeren, bis dahin ausgeschlossen.
+6. SciGRID: Datenlizenz klären, bis dahin ausgeschlossen.
 
-## Offene Rechtsfragen (ungeklaert, nicht entschieden)
+## Offene Rechtsfragen (ungeklärt)
 
-Diese Punkte sind **ungeklaert** und werden hier nur markiert, nicht entschieden:
+Diese Punkte sind rechtlich noch **ungeklärt**:
 
 - **Registrierungsfrist:** Quellen nennen unterschiedliche Startpunkte.
-- **Paragraf 13 Abs. 5 KRITISDachG:** Textfassungen widersprechen sich.
-- **BBK-Vorlage:** laut FAQ vom 3. Dezember 2026 nicht veroeffentlicht; seither
-  nicht neu geprueft. Bis dahin gilt die Standardvorlage.
-- **Nachweis-Entwurf:** juristisch nicht geprueft.
+- **§ 13 Abs. 5 KRITISDachG:** Textfassungen widersprechen sich.
+- **BBK-Vorlage:** laut FAQ vom 3. Dezember 2026 nicht veröffentlicht; seither
+  nicht neu geprüft. Bis dahin gilt die Standardvorlage.
+- **Nachweis-Entwurf:** juristisch nicht geprüft.
 
 ## Namensnennung
 
-Sobald Daten aus den folgenden offenen Quellen tatsaechlich uebernommen werden,
+Sobald Daten aus den folgenden offenen Quellen tatsächlich übernommen werden,
 ist die Namensnennung hier Pflicht (derzeit ist **keine** externe Quelle
-uebernommen, siehe `docs/datenquellen.md`):
+übernommen, siehe `docs/datenquellen.md`):
 
-- **SimBench** — Daten unter ODbL (zusaetzlich DbCL), Code BSD-3-Clause.
+- **SimBench** — Daten unter ODbL (zusätzlich DbCL), Code BSD-3-Clause.
 - **open-MaStR / Marktstammdatenregister** — DL-DE-BY-2.0, "Quelle:
   Bundesnetzagentur".
-- **Bundesnetzagentur, Einzelstoerungsdaten (SAIDI)** — DL-DE-BY-2.0, "Quelle:
+- **Bundesnetzagentur, Einzelstörungsdaten (SAIDI)** — DL-DE-BY-2.0, "Quelle:
   Bundesnetzagentur".
 - **Multi-Domain-Datensatz** (DOI 10.21227/2m92-9f70, Okeukwu-Ogbonnaya, IEEE
-  DataPort) — CC BY 4.0 (vor Uebernahme auf der Seite bestaetigen).
+  DataPort) — CC BY 4.0 (vor Übernahme auf der Seite bestätigen).
 - **DWD CDC-OpenData** — CC BY 4.0, Quellenvermerk "Source: Deutscher
   Wetterdienst".
 
 ## Lizenz
 
-**Apache-2.0**. Vollstaendiger Text in
-`LICENSE`. Keine Rechtsberatung, keine Gewaehr.
+**Apache-2.0**. Vollständiger Text in
+`LICENSE`. Keine Rechtsberatung, keine Gewähr.
 
 ---
 Ideen, Konzeptionen und Umsetzungen in Zusammenarbeit mit Richel Vedder.
