@@ -26,7 +26,7 @@ raum_temp,0,120
 Regeln:
 - Die Ereignisdatei muss **lokal** vorliegen (vom Nutzer heruntergeladen). Das
   Skript laedt nichts herunter.
-- Die **Ausgabedatei muss ausserhalb des Repositorys** liegen (wird geprueft) —
+- Die **Ausgabedatei muss außerhalb des Repositorys** liegen (wird geprueft) —
   es kommen keine importierten Rohdaten ins Repo.
 - Mehrere Ereignisse je Faktor werden konservativ zu einem Intervall
   `[min(start), max(end)]` zusammengefasst (Modellregel: ein Ausfallintervall je

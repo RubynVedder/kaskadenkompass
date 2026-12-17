@@ -47,11 +47,11 @@ python3 -m kaskadenkompass run examples/synthetic_standort.json --format nachwei
 - Der Nachweis-Entwurf und die Standardvorlage sind ein **Entwurf** und
   **nicht juristisch geprüft**.
 - Es läuft **ohne Netzwerkzugriff, ohne Telemetrie, ohne Cloud-Anbindung** und
-  **ohne Abhängigkeiten ausser der Python-Standardbibliothek**.
+  **ohne Abhängigkeiten außer der Python-Standardbibliothek**.
 - **Keine echten Betreiberdaten** im Repository. Alle Beispiele tragen
   `"synthetic": true`.
 - **Das Werkzeug misst keine echten Kaskaden.** Externe Ausfallquellen (z. B.
-  BNetzA-Störungsdaten) validieren ausschliesslich **Zeitpunkt und Dauer** der
+  BNetzA-Störungsdaten) validieren ausschließlich **Zeitpunkt und Dauer** der
   Ausfälle. Puffer, Dienste, Abhängigkeiten und Kipp-Schwellen bleiben
   synthetisch; das Modell leitet daraus keine real gemessenen Kaskaden ab.
 
